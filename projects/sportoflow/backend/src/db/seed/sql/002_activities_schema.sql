@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS activities (
+  id CHAR(26) PRIMARY KEY,
+  user_id CHAR(26) NOT NULL,
+  source ENUM('strava','garmin','fit_upload','manual') NOT NULL,
+  source_activity_id VARCHAR(255),
+  sport_type VARCHAR(50),
+  started_at TIMESTAMP NOT NULL,
+  duration_sec INT NOT NULL,
+  distance_m INT,
+  elevation_m INT,
+  avg_hr SMALLINT,
+  max_hr SMALLINT,
+  avg_pace_sec_per_km SMALLINT,
+  calories SMALLINT,
+  raw_fit_s3_key VARCHAR(500),
+  metadata JSON,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_user_started (user_id, started_at DESC),
+  UNIQUE KEY uniq_source (source, source_activity_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

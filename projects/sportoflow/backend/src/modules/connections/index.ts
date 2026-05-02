@@ -1,0 +1,1 @@
+export { registerConnections } from './router';

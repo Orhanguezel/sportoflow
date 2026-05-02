@@ -1,0 +1,21 @@
+{
+  "title": "Sportoflow Backend",
+  "summary": "Strava, Garmin ve FIT verileriyle calisan AI destekli kisisel spor kocu backend iskeleti.",
+  "category": "MOBILE APPLICATION",
+  "status": "prototype",
+  "services": [
+    "Backend API",
+    "Strava Integration",
+    "AI Coaching",
+    "Subscription Infrastructure"
+  ],
+  "techs": [
+    "Bun",
+    "TypeScript",
+    "Fastify",
+    "MariaDB",
+    "Drizzle",
+    "Redis",
+    "MinIO"
+  ]
+}

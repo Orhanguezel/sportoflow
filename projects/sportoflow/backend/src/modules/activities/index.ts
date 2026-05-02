@@ -1,0 +1,1 @@
+export { registerActivities } from './router';

@@ -1,0 +1,1 @@
+export { registerWorkouts } from './router';

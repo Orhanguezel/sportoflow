@@ -1,0 +1,1 @@
+export { registerGarmin } from './router';

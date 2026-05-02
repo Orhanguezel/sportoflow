@@ -1,0 +1,1 @@
+export { registerFit } from './router';

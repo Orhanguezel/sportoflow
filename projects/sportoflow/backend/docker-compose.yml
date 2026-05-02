@@ -1,0 +1,44 @@
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: sportoflow-mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: sportoflow_root
+      MARIADB_DATABASE: sportoflow_dev
+      MARIADB_USER: sportoflow
+      MARIADB_PASSWORD: sportoflow
+    ports:
+      - "4081:3306"
+    volumes:
+      - sportoflow_mariadb:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: sportoflow-redis
+    ports:
+      - "4082:6379"
+    volumes:
+      - sportoflow_redis:/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: sportoflow-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: sportoflow
+      MINIO_ROOT_PASSWORD: sportoflow-local-secret
+    ports:
+      - "4083:9000"
+      - "4084:9001"
+    volumes:
+      - sportoflow_minio:/data
+
+volumes:
+  sportoflow_mariadb:
+  sportoflow_redis:
+  sportoflow_minio:

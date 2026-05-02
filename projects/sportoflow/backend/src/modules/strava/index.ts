@@ -1,0 +1,1 @@
+export { registerStrava } from './router';

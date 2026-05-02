@@ -1,0 +1,19 @@
+{
+  "name": "shared-ecosystem-packages",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared-backend",
+    "shared-types",
+    "shared-config",
+    "shared-ui",
+    "projects/sportoflow/backend"
+  ],
+  "scripts": {
+    "build:shared": "bun run --cwd shared-backend build",
+    "check:shared": "bun run --cwd shared-backend typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
